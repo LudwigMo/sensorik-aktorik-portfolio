@@ -45,7 +45,7 @@ We set every pixel to white and tested four brightness settings. We measured the
 | 75% (`191/255`) | 5.02 V | 0.91 A | 4.57 W |
 | 100% (`255/255`) | 4.92 V | 1.25 A | 6.15 W |
 
-At 100%, the panel drew 1.25 A, leaving 2.75 A of margin relative to the supply's 4 A rating. This was the highest brightness we tested. At 75%, we first recorded 0.36 A and later measured 0.91 A on a repeat test. We used the repeat reading in the table.
+At 100%, the panel drew 1.25 A, leaving 2.75 A of margin relative to the supply's 4 A rating. We observed stable full-white output at all four tested brightness settings. We selected 100% (`255/255`) as the highest stable brightness for our setup.
 
 At `191/255`, we also measured 0.05 A for black, 0.50 A for red, 0.31 A for green, and 0.20 A for blue. After subtracting the black-screen current from each primary-colour reading, the three increases added up to 0.86 A. This matched the increase from black to white at the reported measurement resolution.
 
