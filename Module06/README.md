@@ -91,7 +91,7 @@ We use `CLK` to shift in RGB data, `LAT` to latch it, `A`–`D` to select a row 
 
 **Portfolio evidence:**
 
-- [PlatformIO project](./codes/task1-panel/)
+- [PlatformIO project](./codes/Task1-panel/)
 - [Panel wiring photo](./pictures/task1-wiring.jpg)
 - [Fixed test pattern after the clock-phase correction](./pictures/task1-test-pattern.jpg)
 - [Voltage measurement at 25% brightness](./pictures/task1-voltage-25.jpg)
@@ -121,8 +121,8 @@ We built a sound-controlled light toy using the Stick's microphone and the UART 
 
 **Portfolio evidence:**
 - [Task 3 demonstration video](./pictures/task3-tap-to-change-colour.mp4)
-- [Design note and demo video](./codes/task3-play/README.md)
-- [Panel firmware](./codes/task3-play/panel/)
+- [Design note and demo video](./codes/Task3-play/README.md)
+- [Panel firmware](./codes/Task3-play/panel/)
 
 ## Study log
 
