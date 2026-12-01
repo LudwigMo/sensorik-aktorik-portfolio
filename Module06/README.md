@@ -90,6 +90,17 @@ We connected the Stick's `G1` (TX) to the MiniKit's `IO32` (RX) and shared groun
 
 - [Task 2 demonstration video](./pictures/IMG_7506.mp4)
 
+## Task 3: Tap to Change Colour
+
+We built a sound-controlled light toy using the Stick's microphone and the UART connection from Task 2. A tap advances the panel through blue, red, and green. The selected colour stays active while the panel continues breathing.
+
+**Result:** We verified on the hardware that tapping the table changed the panel's colour. During testing, the panel initially brightened without changing colour. We fixed this by redrawing the panel when the selected colour changed.
+
+**Portfolio evidence:**
+
+- [Design note and demo video](./task3-play/README.md)
+- [Panel firmware](./task3-play/panel/)
+
 ## Study log
 
 - **Task 1.** We corrected a one-column display offset by changing the clock phase and verified the result with the four-corner pattern and white border. We measured 1.25 A at full white and maximum brightness, leaving 2.75 A of margin on the 4 A supply. The single-signal tests showed how separate RGB data lines affect the two halves and how losing a row-address or timing signal distorts the image.
