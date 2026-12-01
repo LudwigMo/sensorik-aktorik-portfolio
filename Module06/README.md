@@ -40,7 +40,7 @@ We set every pixel to white and tested four brightness settings. We measured the
 
 | **Brightness setting** | **Panel voltage** | **Panel current** | **Estimated input power** |
 |---|---:|---:|---:|
-| 25% (`64/255`) | 4.94 V | 0.36 A | 1.78 W |
+| 25% (`64/255`) | 4.97 V | 0.36 A | 1.79 W |
 | 50% (`128/255`) | 5.06 V | 0.66 A | 3.34 W |
 | 75% (`191/255`) | 5.02 V | 0.91 A | 4.57 W |
 | 100% (`255/255`) | 4.92 V | 1.25 A | 6.15 W |
