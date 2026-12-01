@@ -106,7 +106,7 @@ We connected the Stick's `G1` (TX) to the MiniKit's `IO32` (RX) and shared groun
 
 **Portfolio evidence:**
 
-- [Task 2 demonstration video](./pictures/IMG_7506.mp4)
+- [Task 2 demonstration video](../../pictures/task2-breathe-and-listen.mp4)
 
 ## Task 3: Tap to Change Colour
 **Proves:** [LG6](#lg6-interactive-installation)
@@ -116,7 +116,7 @@ We built a sound-controlled light toy using the Stick's microphone and the UART 
 **Result:** We verified on the hardware that tapping the table changed the panel's colour. During testing, the panel initially brightened without changing colour. We fixed this by redrawing the panel when the selected colour changed.
 
 **Portfolio evidence:**
-
+- [Task 3 demonstration video](../../pictures/task3-tap-to-change-colour.mp4)
 - [Design note and demo video](./task3-play/README.md)
 - [Panel firmware](./task3-play/panel/)
 
