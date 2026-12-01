@@ -78,6 +78,19 @@ We use `CLK` to shift in RGB data, `LAT` to latch it, `A`–`D` to select a row 
 - [Fixed test pattern after the clock-phase correction](./pictures/task1-test-pattern.jpeg)
 - [Voltage measurement at 25% brightness](./pictures/task1-voltage-25.jpeg)
 
+## Task 2: Breathe and Listen
+
+We used two ESP32 boards. The M5Stick-S3 sampled sound with its microphone and read tilt from its IMU. The ESP32 MiniKit refreshed the HUB75 panel and ran the breathing animation using `millis()`.
+
+We connected the Stick's `G1` (TX) to the MiniKit's `IO32` (RX) and shared ground. The Stick sent newline-terminated UART messages at 115200 baud. We mapped the microphone's RMS amplitude to `L 0–100` using a noise threshold and automatic gain control. We mapped X-axis acceleration to `H 0–255` for the panel's hue.
+
+**Result:** The panel continued breathing in quiet conditions. When we tapped the table, it briefly became brighter and then returned to the breathing rhythm. We also verified on the Stick's serial monitor that `H` changed as we tilted the device.
+
+**Portfolio evidence:**
+
+- [Task 2 demonstration video](./pictures/IMG_7506.mp4)
+
 ## Study log
 
 - **Task 1.** We corrected a one-column display offset by changing the clock phase and verified the result with the four-corner pattern and white border. We measured 1.25 A at full white and maximum brightness, leaving 2.75 A of margin on the 4 A supply. The single-signal tests showed how separate RGB data lines affect the two halves and how losing a row-address or timing signal distorts the image.
+- **Task 2.** We verified the breathing animation, then used UART to send sound levels from the Stick to the MiniKit. The panel brightened after a table tap and returned to its breathing rhythm.
