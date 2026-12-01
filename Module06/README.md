@@ -105,3 +105,4 @@ We built a sound-controlled light toy using the Stick's microphone and the UART 
 
 - **Task 1.** We corrected a one-column display offset by changing the clock phase and verified the result with the four-corner pattern and white border. We measured 1.25 A at full white and maximum brightness, leaving 2.75 A of margin on the 4 A supply. The single-signal tests showed how separate RGB data lines affect the two halves and how losing a row-address or timing signal distorts the image.
 - **Task 2.** We verified the breathing animation, then used UART to send sound levels from the Stick to the MiniKit. The panel brightened after a table tap and returned to its breathing rhythm.
+- **Task 3.** We verified that tapping the table changed the panel's colour and that the panel continued breathing in the new colour. With another hour, we would test the thresholds in a noisier room.
