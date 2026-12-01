@@ -91,7 +91,7 @@ We use `CLK` to shift in RGB data, `LAT` to latch it, `A`–`D` to select a row 
 
 **Portfolio evidence:**
 
-- [PlatformIO project](./codes/Task1-panel/)
+- [PlatformIO project](./codes/Task1/)
 - [Panel wiring photo](./pictures/task1-wiring.jpg)
 - [Fixed test pattern after the clock-phase correction](./pictures/task1-test-pattern.jpg)
 - [Voltage measurement at 25% brightness](./pictures/task1-voltage-25.jpg)
