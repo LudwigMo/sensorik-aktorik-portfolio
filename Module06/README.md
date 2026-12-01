@@ -39,6 +39,7 @@ Explain the roles of the M5Stick-S3 and the ESP32 MiniKit, and document how they
 Turn a one-sentence story hook into an interactive light toy and demonstrate how a tap changes the panel's colour.
 
 **Evidence:** [Task 3](#task-3-tap-to-change-colour)
+
 ---
 
 ## Task 1: First Light and the Power Ceiling
