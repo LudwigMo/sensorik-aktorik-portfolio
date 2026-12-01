@@ -22,6 +22,23 @@ Explain 1/16 scanning and use signal-disconnection tests to investigate how the 
 
 **Evidence:** [Task 1](#task-1-first-light-and-the-power-ceiling)
 
+### LG4 – Non-blocking Animation and Sensor Input
+
+Build a non-blocking breathing animation and use microphone and tilt readings to control the panel's brightness and colour.
+
+**Evidence:** [Task 2](#task-2-breathe-and-listen)
+
+### LG5 – Controller Architecture and Communication
+
+Explain the roles of the M5Stick-S3 and the ESP32 MiniKit, and document how they exchange sensor values over UART.
+
+**Evidence:** [Task 2](#task-2-breathe-and-listen)
+
+### LG6 – Interactive Installation
+
+Turn a one-sentence story hook into an interactive light toy and demonstrate how a tap changes the panel's colour.
+
+**Evidence:** [Task 3](#task-3-tap-to-change-colour)
 ---
 
 ## Task 1: First Light and the Power Ceiling
@@ -74,11 +91,12 @@ We use `CLK` to shift in RGB data, `LAT` to latch it, `A`–`D` to select a row 
 **Portfolio evidence:**
 
 - [PlatformIO project](./task1-panel/)
-- [Panel wiring photo](./pictures/task1-wiring.jpeg)
-- [Fixed test pattern after the clock-phase correction](./pictures/task1-test-pattern.jpeg)
-- [Voltage measurement at 25% brightness](./pictures/task1-voltage-25.jpeg)
+- [Panel wiring photo](./pictures/task1-wiring.jpg)
+- [Fixed test pattern after the clock-phase correction](./pictures/task1-test-pattern.jpg)
+- [Voltage measurement at 25% brightness](./pictures/task1-voltage-25.jpg)
 
 ## Task 2: Breathe and Listen
+**Proves:** [LG4](#lg4-non-blocking-animation-and-sensor-input), [LG5](#lg5-controller-architecture-and-communication)
 
 We used two ESP32 boards. The M5Stick-S3 sampled sound with its microphone and read tilt from its IMU. The ESP32 MiniKit refreshed the HUB75 panel and ran the breathing animation using `millis()`.
 
@@ -91,6 +109,7 @@ We connected the Stick's `G1` (TX) to the MiniKit's `IO32` (RX) and shared groun
 - [Task 2 demonstration video](./pictures/IMG_7506.mp4)
 
 ## Task 3: Tap to Change Colour
+**Proves:** [LG6](#lg6-interactive-installation)
 
 We built a sound-controlled light toy using the Stick's microphone and the UART connection from Task 2. A tap advances the panel through blue, red, and green. The selected colour stays active while the panel continues breathing.
 
