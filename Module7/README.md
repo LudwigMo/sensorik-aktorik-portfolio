@@ -1,31 +1,28 @@
 
-# Task 2 – Distance-Controlled Servo with Hysteresis and Interlock
+# Module 7 · Task 2 – Distance-Controlled Servo
 
-We used a VL53L0X time-of-flight sensor to control an SG90 servo with an ESP32. We compared a single distance threshold with hysteresis and added a push button that overrides the distance-based servo command.
+We used a VL53L0X time-of-flight sensor and an ESP32 to control an SG90 servo. We tested how hysteresis prevents repeated changes near a distance threshold and how a push button overrides the distance-based command.
 
-## Hardware and connections
+## Hardware and wiring
 
-| Component | Signal | Connection |
-|---|---|---|
-| M5Stack ToF (VL53L0X) | SDA | ESP32 GPIO21 |
-| M5Stack ToF (VL53L0X) | SCL | ESP32 GPIO22 |
-| M5Stack ToF (VL53L0X) | Power | 5 V and common GND |
-| SG90 servo | Control signal | ESP32 GPIO18 |
-| SG90 servo | Power | 5 V and common GND |
-| Interlock button | Active-low input | Between GPIO19 and GND, with `INPUT_PULLUP` |
+| Component | Connection |
+|---|---|
+| M5Stack ToF (VL53L0X) | SDA → GPIO21, SCL → GPIO22, 5 V and GND |
+| SG90 servo | Signal → GPIO18, 5 V and common GND |
+| Push button | Between GPIO19 and GND, configured with `INPUT_PULLUP` |
 
 ## Control logic
 
-- At **30 cm or closer**, we command the servo to **120°**.
-- At **35 cm or farther**, we command it to **60°**.
-- Between **30 and 35 cm**, we keep the previous target angle. This gives a **5 cm hysteresis band**.
-- When the interlock button is pressed, we override the distance rule and command **60°**. A measurement timeout or an invalid reading also returns the command to **60°**.
+- At **30 cm or closer**, we command **120°**.
+- At **35 cm or farther**, we command **60°**.
+- Between **30 and 35 cm**, we keep the previous command. This creates a **5 cm hysteresis band**.
+- Pressing the button overrides the distance rule and commands **60°**. An invalid distance reading also returns the command to **60°**.
 
-## Test results
+## Results
 
-### Single threshold vs. hysteresis
+### Single threshold and hysteresis
 
-We calculated a second target angle using only the 30 cm threshold and printed it alongside the hysteresis command. The servo followed the hysteresis command.
+We printed the angle calculated with a single 30 cm threshold alongside the hysteresis command. The program sent the hysteresis command to the servo.
 
 | Measured distance | Single-threshold calculation | Hysteresis command |
 |---:|---:|---:|
@@ -36,22 +33,29 @@ We calculated a second target angle using only the 30 cm threshold and printed i
 | 31.3 cm | 60° | 120° |
 | 28.7 cm | 120° | 120° |
 
-The single-threshold calculation switched four times as the reading crossed 30 cm. The hysteresis command stayed at 120° throughout this sequence.
+The single-threshold calculation switched four times as the distance crossed 30 cm. The hysteresis command stayed at 120° throughout this sequence.
 
-### Behavior inside the hysteresis band
-
-We recorded two different commands at the same measured distance of **31.7 cm**. When we moved the target away from **29.9 cm**, the command stayed at **120°**. When we moved it closer from **36.5 cm**, the command stayed at **60°**. The previous state therefore determined the command inside the hysteresis band.
+We also recorded **31.7 cm** in both directions. When we moved the target away from **29.9 cm**, the command stayed at **120°**. When we moved it closer from **36.5 cm**, the command stayed at **60°**. This confirmed that the command inside the hysteresis band depends on the previous state.
 
 ### Button interlock
 
-We held the target at approximately **25 cm**. Before pressing the button, the serial monitor showed **25.3 cm** and a **120°** command. Pressing the button produced `Interlock active` and changed the command to **60°**. After release, the monitor showed **25.4 cm** and the command returned to **120°**.
+We kept the target at approximately **25 cm** and tested the button.
 
-During an earlier run, we also observed `Invalid distance` messages. When that happened, the controller commanded the default position of 60°. We repeated the button test with the target held at approximately 25 cm to verify the interlock separately.
+| Button state | Serial output |
+|---|---|
+| Before pressing | 25.3 cm, target 120° |
+| Pressed | `Interlock active`, target 60° |
+| Released | 25.4 cm, target 120° |
 
-## Run the experiment
+The button temporarily overrode the distance-based command. In an earlier run, we also observed `Invalid distance` messages, which caused the program to return the target angle to 60°.
 
-From the PlatformIO project directory, upload the firmware and open the serial monitor:
+## Reproduce the test
 
-```sh
+Open a terminal in the `Module7` folder. Upload the program and then open the serial monitor.
+
+```powershell
 pio run -t upload
 pio device monitor -b 115200
+```
+
+Move a target back and forth across 30 cm while keeping it below 35 cm to compare both calculations. Then hold the target at approximately 25 cm and press and release the button to test the interlock.
