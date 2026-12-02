@@ -13,7 +13,7 @@ We used an ESP32 and a VL53L0X time-of-flight (ToF) sensor to control an SG90 se
 | SG90 servo | Power | 5 V and common GND |
 | Push button | Active-low input | Between GPIO19 and GND, configured with `INPUT_PULLUP` |
 
-![ESP32, ToF sensor, SG90 servo, and interlock button wiring](pictures/task2-setup.jpg)
+[ESP32, ToF sensor, SG90 servo, and interlock button wiring](pictures/task2-setup.jpg)
 
 ## Control logic
 
@@ -39,7 +39,7 @@ We printed two target angles for each valid distance reading. The single-thresho
 
 The single-threshold calculation switched four times as the distance crossed 30 cm. The hysteresis command stayed at 120° throughout this sequence.
 
-![Serial output showing four single-threshold switches and a steady hysteresis command](pictures/task2-threshold-comparison.png)
+[Serial output showing four single-threshold switches and a steady hysteresis command](pictures/task2-threshold-comparison.png)
 
 ### Behavior inside the hysteresis band
 
@@ -51,7 +51,7 @@ We recorded the same distance of **31.7 cm** in two tests. When we moved the tar
 
 **Moving closer · 60° held at 31.7 cm**
 
-![Serial output showing the 60-degree command held at 31.7 cm](pictures/task2-hysteresis-far-to-near.png)
+[Serial output showing the 60-degree command held at 31.7 cm](pictures/task2-hysteresis-far-to-near.png)
 
 ### Button interlock
 
@@ -65,7 +65,7 @@ We kept the target at approximately **25 cm** and pressed and released the inter
 
 The button temporarily overrode the distance-based command even though the target remained within 30 cm. In an earlier run, we also observed `Invalid distance` messages. The program returned the target angle to 60° when those readings occurred.
 
-![Serial output showing the interlock override and return to 120 degrees after release](pictures/task2-interlock.png)
+[Serial output showing the interlock override and return to 120 degrees after release](pictures/task2-interlock.png)
 
 ## Reproduce the experiment
 
