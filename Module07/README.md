@@ -47,7 +47,7 @@ We recorded the same distance of **31.7 cm** in two tests. When we moved the tar
 
 **Moving away · 120° held at 31.7 cm**
 
-![Serial output showing the 120-degree command held at 31.7 cm](pictures/task2-hysteresis-near-to-far.png)
+[Serial output showing the 120-degree command held at 31.7 cm](pictures/task2-hysteresis-near-to-far.png)
 
 **Moving closer · 60° held at 31.7 cm**
 
