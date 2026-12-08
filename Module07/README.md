@@ -88,6 +88,11 @@ We also implemented a return to 60° for a measurement timeout, a zero reading, 
 - [PlatformIO project](./codes/Task2/)
 - [Firmware](./codes/Task2/src/main.cpp)
 - [PlatformIO configuration](./codes/Task2/platformio.ini)
+- [Hardware setup](./pictures/task2-setup.jpg)
+- [Single-threshold and hysteresis comparison](./pictures/task2-threshold-comparison.png)
+- [Hysteresis test: moving from far to near](./pictures/task2-hysteresis-far-to-near.png)
+- [Hysteresis test: moving from near to far](./pictures/task2-hysteresis-near-to-far.png)
+- [Interlock test](./pictures/task2-interlock.png)
 
 ## Task 3: Solenoid Lock and Temperature Measurement
 
@@ -159,11 +164,14 @@ We did not add an external flyback diode across the lock, and we did not verify 
 - [PlatformIO project](./codes/Task3/)
 - [Firmware](./codes/Task3/src/main.cpp)
 - [PlatformIO configuration](./codes/Task3/platformio.ini)
-- [Hardware setup](./pictures/task3-hardware-setup.jpg)
-- [Solenoid lock operation](./pictures/task3-lock-operation.mp4)
+- [Hardware setup](./pictures/task3-setup.jpg)
+- [Button, relay, and cooldown control test](./pictures/task3-control-test.png)
+- [Solenoid lock demonstration](./pictures/task3-lock-demo.mp4)
 - [Current measurement](./pictures/task3-current-measurement.mp4)
-- [Initial temperature](./pictures/task3-initial-temperature.png)
+- [Initial temperature](./pictures/task3-temperature-begin.png)
 - [Temperature after 30 seconds](./pictures/task3-temperature-30s.png)
+- [Temperature after 60 seconds](./pictures/task3-temperature-60s.png)
+- [Temperature after 120 seconds](./pictures/task3-temperature-120s.png)
 
 ## Task 4: Wireless Temperature Monitoring
 
