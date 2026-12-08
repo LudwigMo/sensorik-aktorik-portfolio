@@ -1,42 +1,42 @@
 # Module 7 – Motors, Motion & Connectivity
 
-In this module, we used distance measurements to control a servo, operated a solenoid lock through a relay, and transmitted temperature readings over Wi-Fi. We documented Tasks 2, 3 and 4 through hardware tests, current and temperature measurements, serial output and browser screenshots.
+In this module, we used distance measurements to control a servo, operated a solenoid lock through a relay, and displayed temperature readings on a wireless web page. We documented our work in Tasks 2, 3, and 4 through firmware, measurements, photographs, and functional tests.
 
 ## Learning Goals
 
 ### LG1 – Sensor-Controlled Motion
 
-Use distance measurements to command a servo and verify how the actuator responds to changes in the measured distance.
+Use distance measurements to control a servo and verify the relationship between sensor input and commanded position.
 
 **Evidence:** [Task 2](#task-2-distance-controlled-servo)
 
 ### LG2 – Hysteresis and Interlock Control
 
-Compare a single threshold with hysteresis and implement an interlock that overrides the normal motion command.
+Use hysteresis to reduce switching near a threshold and implement an interlock that returns the actuator to its default position.
 
 **Evidence:** [Task 2](#task-2-distance-controlled-servo)
 
 ### LG3 – Relay and Solenoid Control
 
-Control a solenoid lock using a relay and an independent power supply, with a bounded activation time and a cooldown period.
+Control a solenoid lock with a relay and a separate power supply, using a limited activation time and a cooldown period.
 
 **Evidence:** [Task 3](#task-3-solenoid-lock-and-temperature-measurement)
 
 ### LG4 – Current and Temperature Measurement
 
-Measure the lock's activation current and observe its housing temperature after a short activation, distinguishing measured results from untested operating limits.
+Measure the lock's operating current and record its housing temperature before and after an activation.
 
 **Evidence:** [Task 3](#task-3-solenoid-lock-and-temperature-measurement)
 
 ### LG5 – Wireless Measurement Transmission
 
-Transmit a measured temperature over Wi-Fi and display it on a webpage hosted by the ESP32.
+Read a temperature sensor with an ESP32 and transmit the measurement to a browser over Wi-Fi.
 
 **Evidence:** [Task 4](#task-4-wireless-temperature-monitoring)
 
 ### LG6 – Communication Failure and Recovery
 
-Distinguish sensor unavailability from network failure and verify that temperature updates recover after reconnecting.
+Distinguish between an unavailable sensor and a lost network connection, and verify that readings resume after reconnection.
 
 **Evidence:** [Task 4](#task-4-wireless-temperature-monitoring)
 
@@ -46,178 +46,191 @@ Distinguish sensor unavailability from network failure and verify that temperatu
 
 **Proves:** [LG1](#lg1-sensor-controlled-motion), [LG2](#lg2-hysteresis-and-interlock-control)
 
-We connected an M5Stack VL53L0X ToF distance sensor, an SG90 servo and an interlock button to an ESP32. We used PlatformIO with the VL53L0X and ESP32Servo libraries.
+We connected a VL53L0X time-of-flight distance sensor and an SG90 servo to an ESP32. We used the measured distance to select a commanded servo position of either 60° or 120°.
 
-| **Component** | **ESP32 connection** |
-|---|---|
-| ToF SDA | GPIO21 |
-| ToF SCL | GPIO22 |
-| ToF supply | 5 V and GND |
-| Servo signal | GPIO18 |
-| Servo supply | 5 V and GND |
-| Interlock button | GPIO19 and GND, using `INPUT_PULLUP` |
+### Wiring
 
-### Control Logic
+| **Component** | **Signal** | **ESP32 connection** |
+|---|---|---|
+| VL53L0X module | SDA | GPIO21 |
+| VL53L0X module | SCL | GPIO22 |
+| VL53L0X module | Supply | 5 V and GND |
+| SG90 servo | Control signal | GPIO18 |
+| SG90 servo | Supply | 5 V and GND |
+| Interlock button | Input | GPIO19 and GND |
 
-We configured the servo for 50 Hz and used a pulse range of 1000–2000 µs. We applied two distance thresholds:
+We configured the interlock input with `INPUT_PULLUP`, so pressing the button pulled the input LOW.
 
-| **Condition** | **Commanded behaviour** |
-|---|---|
-| Distance ≤30 cm | Set the near state and command 120°. |
-| Distance ≥35 cm | Clear the near state and command 60°. |
-| Distance between 30 cm and 35 cm | Retain the previous state. |
-| Interlock active | Clear the near state and command 60°. |
-| Timeout, zero reading or distance >2000 mm | Return to the default state and command 60°. |
+### Threshold and Hysteresis
 
-We printed both the calculated single-threshold angle and the hysteresis angle. The servo followed the hysteresis controller; the single-threshold calculation was used only for comparison.
+We compared a single threshold with a hysteresis-based controller.
 
-### Threshold Comparison
+| **Controller** | **Condition** | **Commanded position** |
+|---|---|---|
+| Single threshold | Distance ≤ 300 mm | 120° |
+| Single threshold | Distance > 300 mm | 60° |
+| Hysteresis | Distance ≤ 300 mm | 120° |
+| Hysteresis | Distance ≥ 350 mm | 60° |
+| Hysteresis | Distance between 300 and 350 mm | Keep the previous state |
 
-We moved the target around the 30 cm threshold. The calculated single-threshold output switched between 60° and 120° as the measured distance crossed 30 cm. The hysteresis output remained at 120° until the distance reached the upper threshold.
+We printed both controller outputs in the serial monitor, while the servo followed the hysteresis-based output.
 
-We also observed that a distance of approximately 31.7 cm could correspond to either 60° or 120°, depending on the previous state. This demonstrated that the controller retained its state within the hysteresis band.
+**Result:** Near the single threshold, the comparison output changed between 60° and 120°. The hysteresis controller retained its previous state inside the 300–350 mm band. At approximately 31.7 cm, the commanded position could therefore be either 60° or 120°, depending on the direction from which we approached that distance.
 
-### Interlock Test
+### Interlock and Invalid Readings
 
-We activated the interlock while the target was within the near range. The serial output changed to `Interlock active`, and the controller commanded the default angle of 60°.
+We pressed the interlock button while an object was within the near-distance range. The controller returned the servo command to 60°.
 
-**Result:** We verified distance-controlled servo motion, stable hysteresis behaviour around the threshold and an interlock override. The serial output showed commanded angles; we did not independently measure the physical shaft angle.
+We also implemented a return to 60° for a measurement timeout, a zero reading, or a distance above 2000 mm. The reported angles are commanded positions; we did not independently measure the shaft angle.
 
 **Portfolio evidence:**
 
-- [Task 2 PlatformIO project](./codes/Task2/)
-- [Servo control firmware](./codes/Task2/src/main.cpp)
+- [PlatformIO project](./codes/Task2/)
+- [Firmware](./codes/Task2/src/main.cpp)
 - [PlatformIO configuration](./codes/Task2/platformio.ini)
 
 ## Task 3: Solenoid Lock and Temperature Measurement
 
 **Proves:** [LG3](#lg3-relay-and-solenoid-control), [LG4](#lg4-current-and-temperature-measurement)
 
-We connected a solenoid lock through a relay and powered the lock from an independent 12 V DC supply. We used a button to request an activation and attached a DS18B20 probe to the lock housing to observe temperature.
+We used an ESP32, a relay module, and a separate 12 V DC supply to operate a solenoid lock. We attached a temperature probe to the lock's metal housing and recorded its temperature before and after an activation.
 
-| **Component** | **Connection** |
-|---|---|
-| Relay signal | GPIO23 |
-| Relay module supply | 5 V and ESP32 GND |
-| Button | GPIO19 and GND, using `INPUT_PULLUP` |
-| DS18B20 data | GPIO4 |
-| DS18B20 supply | 3.3 V and GND |
-| Pull-up resistor | Measured 5.03 kΩ between GPIO4 and 3.3 V |
-| Lock supply | Independent 12 V DC supply |
+### Wiring
 
-We connected the load circuit from the supply positive terminal to relay COM, from relay NO to the lock positive wire, and from the lock negative wire back to the supply negative terminal.
+| **Component** | **Signal** | **Connection** |
+|---|---|---|
+| Relay module | S | ESP32 GPIO23 |
+| Relay module | + | ESP32 5 V / VIN |
+| Relay module | − | ESP32 GND |
+| Push button | Input | ESP32 GPIO19 and GND |
+| Temperature probe | Supply | ESP32 3V3 |
+| Temperature probe | Ground | ESP32 GND |
+| Temperature probe | Data | ESP32 GPIO4 |
+| Pull-up resistor | Between data and supply | GPIO4 to 3V3 |
+
+We used a pull-up resistor measured at 5.03 kΩ.
+
+For the lock circuit, we connected the separate supply's positive terminal to the relay's COM contact. We connected NO to the lock's positive lead and returned the lock's negative lead to the supply's negative terminal.
 
 ### Activation and Cooldown
 
-We implemented three states: `READY`, `ACTIVE` and `COOLDOWN`.
+We configured the button with `INPUT_PULLUP` and applied a 30 ms debounce interval. An accepted button press activated the relay for 500 ms. The firmware then switched the relay off and enforced a 5 s cooldown.
 
-Each accepted button press activated the relay for 500 ms. The program then switched the relay off and enforced a 5 s cooldown before accepting another activation.
+We used `millis()` to manage the activation and cooldown. Additional button presses during these states were ignored. The serial monitor displayed the relay state and the number of accepted activations.
 
-We used 30 ms button debouncing and responded only to a new press. Holding the button did not repeatedly activate the lock. Presses during activation or cooldown were ignored.
-
-We used `millis()` for timing and asynchronous temperature conversion. The serial output recorded relay events, elapsed test time, temperature and the number of accepted activation cycles.
-
-**Result:** With the independent supply, we observed clear latch movement. We verified relay activation, automatic switch-off and the return to `READY` after cooldown.
+**Result:** With the separate 12 V supply, the lock's latch moved clearly. During troubleshooting, we corrected a misplaced button wire on the breadboard. After this correction, button presses triggered the expected activation sequence.
 
 ### Current Measurement
 
-We connected a multimeter in series with the lock and recorded approximately **0.37 A** during activation.
+We connected the multimeter in series with the lock's supply circuit.
 
-This was the displayed current during a short pulse. We did not separately resolve the initial pull-in current and holding current.
+| **Measurement** | **Recorded value** |
+|---|---:|
+| Supply rating | 12 V DC |
+| Displayed current during activation | Approximately 0.37 A |
+| Programmed activation time | 500 ms |
+| Programmed cooldown | 5 s |
 
-### Temperature Observation
+The current value was read from the multimeter during the short activation. We did not separately resolve the initial current peak and a steady holding current.
 
-We recorded the following temperatures after one 500 ms activation. The cycle counter remained at 1 throughout the observation period.
+### Temperature Measurement
 
-| **Measurement point** | **Temperature** |
+We recorded the housing temperature before one activation and at 30, 60, and 120 seconds after the test started.
+
+| **Time** | **Housing temperature** |
 |---|---:|
 | Before activation | 29.31 °C |
 | 30 s | 29.12 °C |
 | 60 s | 29.00 °C |
 | 120 s | 28.81 °C |
 
-We observed a net decrease of 0.50 °C over the observation period. The measurements therefore showed cooling rather than a net temperature rise after this single pulse.
+The activation counter remained at one during this measurement. The temperature decreased by 0.50 °C over the recorded interval.
 
-This was not a continuous two-minute energization test. We did not establish a maximum continuous operating time or validate a repeated-duty thermal limit.
+**Result:** We did not observe a temperature rise in this single-pulse test. This measurement does not establish a safe limit for continuous operation or repeated activations.
 
-### Troubleshooting
+### Test Limitations
 
-The button initially behaved inconsistently because a wire was inserted into the wrong breadboard row. We corrected the connection and verified normal button-triggered operation.
+We observed a brief `Temperature sensor disconnected` message after a relay switching event, followed by valid readings. We did not determine the cause.
 
-We also recorded one temporary temperature-sensor disconnection after relay switching. Subsequent readings recovered, but we did not determine the cause.
-
-We did not add an external flyback diode across the lock or verify whether internal suppression was present. Our observations demonstrate short-pulse operation rather than long-term switching reliability.
+We did not add an external flyback diode across the lock, and we did not verify whether the lock contained internal suppression. The recorded test demonstrates operation of our setup, but does not establish its long-term switching reliability.
 
 **Portfolio evidence:**
 
-- [Task 3 PlatformIO project](./codes/Task3/)
-- [Lock control and temperature firmware](./codes/Task3/src/main.cpp)
+- [PlatformIO project](./codes/Task3/)
+- [Firmware](./codes/Task3/src/main.cpp)
 - [PlatformIO configuration](./codes/Task3/platformio.ini)
-- [Hardware setup](./pictures/IMG_7667.jpeg)
-- [Lock movement video](./pictures/IMG_7662.mp4)
-- [Current measurement video](./pictures/IMG_7678.mp4)
-- [Initial temperature and activation](./pictures/image(20261208-184523).png)
-- [Temperature at 30 seconds](./pictures/image(20261208-184531).png)
+- [Hardware setup](./pictures/task3-hardware-setup.jpeg)
+- [Solenoid lock operation](./pictures/task3-lock-operation.mp4)
+- [Current measurement](./pictures/task3-current-measurement.mp4)
+- [Initial temperature](./pictures/task3-initial-temperature.png)
+- [Temperature after 30 seconds](./pictures/task3-temperature-30s.png)
 
 ## Task 4: Wireless Temperature Monitoring
 
 **Proves:** [LG5](#lg5-wireless-measurement-transmission), [LG6](#lg6-communication-failure-and-recovery)
 
-We used an MH-ET LIVE ESP32 MiniKIT to read the DS18B20 probe and host a temperature webpage. The relay and lock were not required for this task.
+We used an MH-ET LIVE ESP32 MiniKit and a DS18B20 temperature probe to display measurements in a phone browser. The ESP32 created its own Wi-Fi access point and hosted a local web page.
 
-| **Probe connection** | **ESP32 connection** |
+### Hardware and Connection
+
+| **Component** | **Signal** | **ESP32 connection** |
+|---|---|---|
+| Temperature probe | Supply | 3V3 |
+| Temperature probe | Ground | GND |
+| Temperature probe | Data | GPIO4 |
+| Pull-up resistor | Between data and supply | GPIO4 to 3V3 |
+
+We reused the resistor measured at 5.03 kΩ. We configured PlatformIO for the `mhetesp32minikit` board.
+
+| **Network setting** | **Value** |
 |---|---|
-| Red wire | 3.3 V |
-| Blue wire | GND |
-| Yellow wire | GPIO4 |
-| Measured 5.03 kΩ pull-up resistor | Between GPIO4 and 3.3 V |
+| Wi-Fi name | `Module7-ESP32` |
+| Wi-Fi password | `module7123` |
+| Web page | `http://192.168.4.1` |
+| Measurement endpoint | `/data` |
 
-The unused ESP32 visible on the left of the setup photograph was not part of this test.
+We connected the phone to the ESP32's access point and opened the local address in the browser.
 
-### Wireless Connection
+### Measurement and Web Page
 
-We configured the ESP32 as a Wi-Fi access point named `Module7-ESP32`, connected a phone to it and opened `http://192.168.4.1`.
+We configured the temperature sensor for asynchronous 12-bit conversions. The firmware read the result after at least 750 ms and started the next conversion.
 
-The ESP32 hosted the webpage and provided JSON measurements through the `/data` endpoint. After each completed request, the browser waited one second before requesting data again. We set a request timeout of three seconds.
+The browser requested JSON data from `/data` and displayed the temperature, connection status, update time, and sample number. It scheduled the next request one second after the previous request finished.
 
-The webpage displayed temperature, connection status, the time of the latest successful update and a sample counter. The sample counter counted measurement attempts on the ESP32 and continued increasing while the phone was disconnected.
+**Result:** The phone displayed a temperature of 27.62 °C. The sample number increased as new measurements became available.
 
 ### Failure and Recovery Tests
 
-We first opened the webpage without the probe connected. The page reported `Temperature sensor unavailable` while the network connection remained active.
-
-After connecting the probe and restarting the board, we verified normal temperature readings. We then disabled Wi-Fi on the phone and returned to the existing webpage without refreshing it. Finally, we reconnected the phone to the ESP32 hotspot.
+We checked the page with an unavailable sensor, during a Wi-Fi disconnection, and after reconnecting.
 
 | **Test** | **Observed result** |
 |---|---|
-| Probe unavailable | `Temperature sensor unavailable`; the page remained connected. |
-| Normal connection | 27.62 °C, `Connected`, Sample 26. |
-| Phone Wi-Fi disconnected | `No current reading` and `Connection lost`; the last received sample number remained 33. |
-| Phone reconnected | 27.62 °C and `Connected`; the sample number advanced to 90. |
+| Sensor unavailable | The page displayed `Temperature sensor unavailable` while the connection remained active. |
+| Normal operation | The page displayed 27.62 °C and sample number 26. |
+| Phone disconnected from the ESP32 Wi-Fi | The page displayed `No current reading` and `Connection lost — reconnect to Module7-ESP32`. The last sample number remained at 33. |
+| Phone reconnected to the ESP32 Wi-Fi | The page displayed 27.62 °C again, with sample number 90. |
 
-**Result:** We verified wireless temperature transmission, a visible connection-loss message and recovery after reconnection. During communication failure, the page removed the displayed temperature rather than presenting an old reading as current.
+**Result:** We verified that the page distinguished sensor unavailability from a network failure. After reconnection, it resumed displaying temperature readings.
 
 ### Troubleshooting
 
-The original ESP32 repeatedly reported `Brownout detector was triggered` during our attempts to start Wi-Fi.
+Our original ESP32 board repeatedly reported `Brownout detector was triggered` during the Wi-Fi test. We changed to the MH-ET LIVE ESP32 MiniKit and successfully uploaded and ran the web-server firmware.
 
-We changed to an MH-ET LIVE ESP32 MiniKIT and selected `mhetesp32minikit` in the PlatformIO configuration. We entered download mode by connecting GPIO0 to GND during startup. After uploading, we removed the connection and restarted the board.
-
-The replacement setup successfully hosted the webpage. We did not isolate the original brownout issue to a specific component.
+We did not isolate the original brownout to a specific board, cable, or power-supply fault.
 
 **Portfolio evidence:**
 
-- [Task 4 PlatformIO project](./codes/Task4/)
-- [Web server and temperature firmware](./codes/Task4/src/main.cpp)
+- [PlatformIO project](./codes/Task4/)
+- [Firmware](./codes/Task4/src/main.cpp)
 - [PlatformIO configuration](./codes/Task4/platformio.ini)
-- [Hardware setup](./pictures/IMG_7685.jpeg)
-- [Sensor unavailable](./pictures/IMG_7684.png)
-- [Normal temperature reading](./pictures/IMG_7686.png)
-- [Connection lost](./pictures/IMG_7687.png)
-- [Connection restored](./pictures/IMG_7688.png)
+- [Hardware setup](./pictures/task4-hardware-setup.jpeg)
+- [Sensor unavailable message](./pictures/task4-sensor-unavailable.png)
+- [Live temperature reading](./pictures/task4-temperature-reading.png)
+- [Wi-Fi disconnection detected](./pictures/task4-wifi-disconnected.png)
+- [Temperature reading restored after reconnection](./pictures/task4-wifi-reconnected.png)
 
 ## Study log
 
-- **Task 2.** We compared a single threshold with hysteresis and observed that hysteresis prevented repeated changes around 30 cm. We also verified that the interlock overrode the distance-based command.
-- **Task 3.** We obtained clear latch movement using an independent 12 V supply. We corrected a misplaced button wire, measured approximately 0.37 A during activation and observed housing temperature after one short pulse. A repeated-duty test would be needed to investigate heating under repeated operation.
-- **Task 4.** We resolved the immediate Wi-Fi startup problem by changing to the MiniKIT, then verified temperature transmission, connection-loss detection and recovery. The tests also distinguished an unavailable sensor from a disconnected network.
+- **Task 2.** We compared a single distance threshold with hysteresis and verified that the hysteresis controller retained its state between 300 and 350 mm. We also verified that the interlock returned the servo command to 60°.
+- **Task 3.** We obtained clear latch movement with a separate 12 V supply and corrected a misplaced button wire. We recorded approximately 0.37 A during activation and measured the housing temperature after one 500 ms pulse. The temperature decreased during the observation period, so we did not infer a repeated-operation thermal limit from this test.
+- **Task 4.** We displayed temperature readings on a phone through the ESP32's Wi-Fi access point. We verified sensor-unavailable, network-disconnected, and reconnected states. With another hour, we would investigate the original brownout and test the wireless connection over a longer period.
