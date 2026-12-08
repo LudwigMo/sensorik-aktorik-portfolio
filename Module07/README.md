@@ -159,7 +159,7 @@ We did not add an external flyback diode across the lock, and we did not verify 
 - [PlatformIO project](./codes/Task3/)
 - [Firmware](./codes/Task3/src/main.cpp)
 - [PlatformIO configuration](./codes/Task3/platformio.ini)
-- [Hardware setup](./pictures/task3-hardware-setup.jpeg)
+- [Hardware setup](./pictures/task3-hardware-setup.jpg)
 - [Solenoid lock operation](./pictures/task3-lock-operation.mp4)
 - [Current measurement](./pictures/task3-current-measurement.mp4)
 - [Initial temperature](./pictures/task3-initial-temperature.png)
@@ -223,11 +223,11 @@ We did not isolate the original brownout to a specific board, cable, or power-su
 - [PlatformIO project](./codes/Task4/)
 - [Firmware](./codes/Task4/src/main.cpp)
 - [PlatformIO configuration](./codes/Task4/platformio.ini)
-- [Hardware setup](./pictures/task4-hardware-setup.jpeg)
-- [Sensor unavailable message](./pictures/task4-sensor-unavailable.png)
-- [Live temperature reading](./pictures/task4-temperature-reading.png)
-- [Wi-Fi disconnection detected](./pictures/task4-wifi-disconnected.png)
-- [Temperature reading restored after reconnection](./pictures/task4-wifi-reconnected.png)
+- [Hardware setup](./pictures/task4-hardware-setup.jpg)
+- [Sensor unavailable message](./pictures/task4-sensor-unavailable.jpg)
+- [Live temperature reading](./pictures/task4-temperature-reading.jpg)
+- [Wi-Fi disconnection detected](./pictures/task4-wifi-disconnected.jpg)
+- [Temperature reading restored after reconnection](./pictures/task4-wifi-reconnected.jpg)
 
 ## Study log
 
