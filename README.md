@@ -39,7 +39,7 @@ For collaborative tasks, I document my own contributions and link to my partner'
 | Module 4 | [Module 4](Module04/README.md) | [Reflection 4](Reflections/ref04.md) |
 | Module 5 | [Module 5](Module05/README.md) | [Reflection 5](Reflections/ref05.md) |
 | Module 6 | [Module 6](Module06/README.md) | [Reflection 6](Reflections/ref06.md) |
-| Module 7 | [Module 7](Module7_Task234/README.md) | [Reflection 7](Reflections/ref07.md) |
+| Module 7 | [Module 7](Module07/README.md) | [Reflection 7](Reflections/ref07.md) |
 
 ## Learning Objectives
 
