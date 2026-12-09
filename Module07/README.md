@@ -1,6 +1,8 @@
 # Module 7 – Motors, Motion & Connectivity
 
-In this module, we used distance measurements to control a servo, operated a solenoid lock through a relay, and displayed temperature readings on a wireless web page. We documented our work in Tasks 2, 3, and 4 through firmware, measurements, photographs, and functional tests.
+In this module, we investigated three types of motors, used distance measurements to control a servo, operated a solenoid lock through a relay, and displayed temperature readings on a wireless web page.
+
+Haocheng Feng carried out the Task 1 motor bench tests. Zhenning Yu carried out the Task 2 distance-control experiment and the Task 3 and Task 4 experiments documented below. We link to the corresponding firmware and experimental evidence for each task.
 
 ## Learning Goals
 
@@ -40,7 +42,92 @@ Distinguish between an unavailable sensor and a lost network connection, and ver
 
 **Evidence:** [Task 4](#task-4-wireless-temperature-monitoring)
 
+### LG7 – Motor Types and Drive Behaviour
+
+Compare a position servo, a stepper motor, and a brushed DC motor through motion tests, control signals, and available current measurements.
+
+**Evidence:** [Task 1](#task-1-motor-bench)
+
 ---
+
+## Task 1: Motor Bench
+
+**Proves:** [LG7](#lg7-motor-types-and-drive-behaviour)
+
+We compared an SG90 position servo, a 28BYJ-48 stepper motor, and a brushed DC motor. Haocheng Feng carried out these bench tests. The observations and measurements below come from his experiment record.
+
+### SG90 Position Servo
+
+We used an Arduino GIGA R1 WiFi with the Mega-F5 shield. The servo connected to the shield's `SER.1` header, using D2 for the control signal and the shield's 5 V and ground.
+
+The selected Servo library did not compile under the Zephyr board package, so the test sketch generated the control pulses in software.
+
+| **Test** | **Observed result** |
+|---|---|
+| Sweep command | The shaft moved counterclockwise, clockwise, and then counterclockwise. |
+| Fixed commands of 1000, 1500, and 2000 µs | The shaft moved to a position and stopped. |
+| Unloaded sweep current | The highest value visible on the multimeter was 0.07 A. |
+| Stationary at the centre command | The multimeter displayed 0.00 A on its 10 A range. |
+
+**Result:** The fixed-pulse tests demonstrated position-servo behaviour. Shaft angles were not independently measured.
+
+The multimeter was connected in series with the servo's 5 V lead. The stationary reading of 0.00 A was limited by the meter's resolution and does not establish zero current consumption. A separate 0.09 A reading could not be assigned confidently to motion or the settled state. Servo stall current was not recorded.
+
+### 28BYJ-48 Stepper Motor
+
+We connected the 5 V stepper motor to a ULN2003 driver. The ESP32 controlled IN1–IN4 through GPIO25, GPIO26, GPIO27, and GPIO33. The reported setup supplied the driver from the USB-powered ESP32's VIN pin and used a common ground.
+
+The first short test produced no movement. After securing a loose connection, a command of 128 full steps produced smooth movement through a short arc.
+
+| **Mode** | **Commanded steps** | **Observed result** |
+|---|---:|---|
+| Full step | 2048 | The shaft rotated counterclockwise and visually returned to the starting mark. |
+| Half step | 4096 | The shaft rotated counterclockwise and visually returned to the starting mark, with smoother motion. |
+
+**Result:** Both sequences produced approximately one output-shaft revolution by visual observation. Half-step operation appeared smoother than full-step operation.
+
+The step counts were nominal commands. We did not measure angular error, loaded supply voltage, or holding temperature.
+
+### Brushed DC Motor
+
+We used a two-wire motor with a worm shaft connected to the first motor output pair on the Mega-F5 shield. The motor's exact part number was not verified.
+
+The following directions were observed while looking from the exposed worm-shaft end.
+
+| **Command** | **D16** | **D17** | **Observed result** |
+|---|---|---|---|
+| `a` | HIGH | LOW | Counterclockwise rotation |
+| `b` | LOW | HIGH | Clockwise rotation |
+| Idle after each pulse | LOW | LOW | No drive commanded |
+| HIGH/HIGH combination | HIGH | HIGH | Not tested |
+
+We also applied software PWM to D16 while D17 remained LOW.
+
+| **PWM duty** | **Observed result** |
+|---|---|
+| 30% | The motor turned most slowly and made an audible hum. |
+| 60% | Implemented in the sketch, but no separate observation was recorded. |
+| 100% | The motor turned fastest. |
+
+At 100% duty, the multimeter displayed 0.27 A during unloaded running and 1.01 A during a short stall test. The displayed stall current was approximately 3.7 times the unloaded running current.
+
+The stall reading exceeded the Mega-F5's documented 0.60 A output rating. It does not establish a safe operating limit, and the stall test was not repeated for this record.
+
+**Result:** Reversing the output states reversed the motor's direction. Changing the PWM duty changed its observed speed. Rotational speed was not measured.
+
+**References:**
+
+- [Mega-F5 specifications, page 27](https://apps.fischer.de/ecom/fischertechnik/ePaper/fischertechnik_Education_EN-2023/epaper/ausgabe.pdf#page=27)
+
+**Portfolio evidence — Haocheng Feng:**
+
+- [Task 1 experiment record](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module07/README.md#task-1--motor-bench)
+- [Task 1 firmware and materials](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module07/task1-motors)
+- [SG90 test sketch](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module07/task1-motors/servo-test/servo-test.ino)
+- [Stepper test sketch](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module07/task1-motors/stepper-test/stepper-test.ino)
+- [DC motor test sketch](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module07/task1-motors/dc-motor-test/dc-motor-test.ino)
+- [SG90 bench demonstration — Clip 1](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module07/task1-motors/sg90-bench-clip-1.mp4)
+- [SG90 bench demonstration — Clip 2](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module07/task1-motors/sg90-bench-clip-2.mp4)
 
 ## Task 2: Distance-Controlled Servo
 
@@ -239,6 +326,7 @@ We did not isolate the original brownout to a specific board, cable, or power-su
 
 ## Study log
 
+- **Task 1.** We compared position-servo behaviour, full-step and half-step motion, and DC motor direction and PWM control using Haocheng Feng's bench tests. The stepper moved more smoothly in half-step mode. The DC motor's displayed stall current was substantially higher than its unloaded running current and exceeded the shield's documented output rating.
 - **Task 2.** We compared a single distance threshold with hysteresis and verified that the hysteresis controller retained its state between 300 and 350 mm. We also verified that the interlock returned the servo command to 60°.
 - **Task 3.** We obtained clear latch movement with a separate 12 V supply and corrected a misplaced button wire. We recorded approximately 0.37 A during activation and measured the housing temperature after one 500 ms pulse. The temperature decreased during the observation period, so we did not infer a repeated-operation thermal limit from this test.
 - **Task 4.** We displayed temperature readings on a phone through the ESP32's Wi-Fi access point. We verified sensor-unavailable, network-disconnected, and reconnected states. With another hour, we would investigate the original brownout and test the wireless connection over a longer period.
