@@ -2,6 +2,8 @@
 
 This page records the hardware checked out for Sensorik & Aktorik and the equipment my partner and I used in the documented experiments.
 
+[Hardware photos for Modules 1–7](pictures/README.md)
+
 ## Checkout Record
 
 The checkout date is unrecorded.
