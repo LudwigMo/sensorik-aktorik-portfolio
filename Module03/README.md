@@ -1,10 +1,5 @@
 # Module 3 – Sensor Characterization and Calibration
 
-**Zhenning Yu**  
-HSBI · Sensorik und Aktorik · WS 2026/27
-
-[Portfolio](../README.md) · [Shared Evidence](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module03) · [Reflection](../Reflections/ref03.md)
-
 ## Overview
 
 We worked on this module together with **Haocheng Feng**. We explored sensor characterization, calibration, repeatability, noise, and filtering using an LDR, a DS18B20 temperature sensor, and an ESP32 ADC chain.
