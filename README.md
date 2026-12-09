@@ -12,7 +12,7 @@ The portfolio includes technical documentation, source code, experimental result
 
 **University:** Hochschule Bielefeld (HSBI)
 
-**Degree Program:** Digital Technologies 
+**Degree Program:** Digital Technologies
 
 **Course:** Sensorik & Aktorik
 
@@ -38,6 +38,8 @@ For collaborative tasks, I document my own contributions and link to my partner'
 | Module 3 | [Module 3](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module03) | [Reflection 3](Reflections/ref03.md) |
 | Module 4 | [Module 4](Module04/README.md) | [Reflection 4](Reflections/ref04.md) |
 | Module 5 | [Module 5](Module05/README.md) | [Reflection 5](Reflections/ref05.md) |
+| Module 6 | [Module 6](Module06/README.md) | [Reflection 6](Reflections/ref06.md) |
+| Module 7 | [Module 7](Module7_Task234/README.md) | [Reflection 7](Reflections/ref07.md) |
 
 ## Learning Objectives
 
@@ -78,4 +80,3 @@ An overview of the hardware components and development tools used throughout the
 This portfolio serves as a record of my practical learning experience throughout the course.
 
 It allows me to review previous experiments, reflect on technical challenges, and demonstrate my progress in embedded systems development.
-
