@@ -2,7 +2,7 @@
 
 In this module, we explored basic electronic circuits, digital input and output, button debouncing, serial plotting, ADC resolution, and sensor measurements using an ESP32.
 
-Zhenning Yu and Haocheng Feng completed this module together. The complete experimental documentation, firmware, photographs, and measurement data are available in our [shared Module 01 portfolio](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module01).
+I completed with Haocheng Feng  this module together. The complete experimental documentation, firmware, photographs, and measurement data are available in our [shared Module 01 portfolio](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module01).
 
 We completed Tasks 1–4 according to the instructor-requested scope. Task 5 filtering was not performed in this module.
 
