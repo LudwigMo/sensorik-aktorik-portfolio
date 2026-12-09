@@ -3,90 +3,123 @@
 **Zhenning Yu**  
 HSBI · Sensorik und Aktorik · WS 2026/27
 
-[Personal Portfolio](../README.md) · [Shared Experiment Records](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module03) · [Personal Reflection](../Reflections/ref03.md)
+[Portfolio](../README.md) · [Shared Evidence](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module03) · [Reflection](../Reflections/ref03.md)
 
 ## Overview
 
-In this module, we studied sensor characteristics, calibration, noise, and filtering using an LDR, a DS18B20 temperature sensor, and an ESP32 ADC measurement chain.
+We worked on this module together with **Haocheng Feng**. We explored sensor characterization, calibration, repeatability, noise, and filtering using an LDR, a DS18B20 temperature sensor, and an ESP32 ADC chain.
 
-This page connects my personal portfolio to our joint Module 3 work with **Haocheng Feng**. The detailed procedures, code, measurements, plots, and limitations are maintained in the shared repository.
+Our shared experiment records, programs, measurements, and plots are maintained in Haocheng Feng's repository. This README provides an overview and links the shared evidence to my personal portfolio.
 
-**Shared documentation:**  
-[Module 03 – Sensor Characterization and Calibration](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module03)
+**[Open our shared Module 03 documentation](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module03)**
 
 ## Learning Goals
 
-| Learning goal | Linked evidence | Scope |
-| --- | --- | --- |
-| **LG1 — Static characteristics:** Describe transfer functions, offset, sensitivity, span, linearity, hysteresis, repeatability, and resolution. | [LDR characterization](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ldr-characterization/README.md), [DS18B20 characterization](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ds18b20/README.md), and [LDR hysteresis](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ldr-hysteresis/README.md). | Recorded examples support several characteristics; controlled comparisons remain incomplete. |
-| **LG2 — Dynamics:** Explain response time, time constant, bandwidth, and self-heating. | [DS18B20 thermal-response measurements](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ds18b20/README.md). | Water and air response estimates depend on the experimental conditions. Self-heating and frequency response were not measured. |
-| **LG3 — Calibration:** Perform a two-point calibration and validate it at an independent third point. | [ADC-chain calibration](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/adc-calibration/README.md) and [LDR calibration](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ldr-calibration/README.md). | Demonstrated for the ADC chain. Fresh LDR validation and reference-based DS18B20 correction remain pending. |
-| **LG4 — Filtering:** Quantify noise and explain the trade-off between smoothing and latency. | [Noise and filtering](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/noise-and-filtering/README.md). | Filter comparisons and decision hysteresis are documented for the recorded traces. |
-| **LG5 — Uncertainty:** Identify uncertainty contributions and state the limitations of a measurement. | [ADC calibration and uncertainty discussion](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/adc-calibration/README.md). | Individual contributions and limitations are discussed; a combined numerical uncertainty budget remains pending. |
+### LG1 — Static characteristics
 
-## Shared Experiment Records
+Describe transfer functions, offset, sensitivity, span, linearity, hysteresis, repeatability, and resolution.
 
-| Task | Work documented | Evidence |
-| --- | --- | --- |
-| **Task 1 — LDR characterization** | Measurements at six distances, power-law and linear model comparisons, residuals, and a separate repeatability dataset. | [LDR characterization report](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ldr-characterization/README.md) |
-| **Task 2 — DS18B20 characterization** | Resolution and repeatability observations, together with temperature-response measurements in water and air. | [DS18B20 report](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ds18b20/README.md) |
-| **Task 3a — ADC-chain calibration** | Two-point calibration and validation at a fresh third voltage. | [ADC calibration report](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/adc-calibration/README.md) |
-| **Task 3b — LDR calibration** | Comparison of power-law and linear models using an existing point excluded from the fit. | [LDR calibration report](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ldr-calibration/README.md) |
-| **Task 4 — Hysteresis and repeatability** | Paired LDR card sweeps and discussion of lag, light history, and repeatability. | [LDR hysteresis report](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ldr-hysteresis/README.md) |
-| **Task 5 — Noise and filtering** | Raw noise statistics, moving-average, median and EMA comparisons, step delays, and threshold decisions. | [Noise and filtering report](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/noise-and-filtering/README.md) |
+Evidence:
+- [Task 1 – LDR characterization](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ldr-characterization/README.md)
+- [Task 2 – DS18B20 characterization](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ds18b20/README.md)
+- [Task 4 – LDR hysteresis and repeatability](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ldr-hysteresis/README.md)
 
-## Selected Results
+### LG2 — Dynamic characteristics
 
-The following results come from our shared experiment records.
+Describe response time, time constant, bandwidth, and self-heating.
 
-- **ADC calibration:** At the fresh **1.207 V** reference point, custom correction reduced the residual from **+21.72 mV** to **+3.05 mV**. This demonstrates improvement at that point, not a complete accuracy guarantee across the ADC range.
-- **Thermal response:** The recorded setup supported an approximate time constant of **10 s in water** and a conditional, model-based estimate of **140–160 s in air**. These values depend on probe placement, transfer timing, and environmental conditions.
-- **Filter latency:** Potentiometer Run 4 showed relative 50%-crossing delays of **20 ms for MA5**, **20 ms for median5**, and **40 ms for EMA**.
-- **Decision hysteresis:** On the same LDR trace, the single-threshold decision switched **five times**, while the hysteresis decision switched **once**. A complete return/reset cycle was not captured.
+Evidence:
+- [Task 2 – DS18B20 thermal response in water and air](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ds18b20/README.md)
 
-## Personal Learning
+The recorded response estimates depend on the experimental conditions. Self-heating and frequency response were not measured.
 
-I learned to distinguish resolution, accuracy, and repeatability. A sensor can display small changes without providing the same level of absolute accuracy.
+### LG3 — Calibration
 
-The ADC calibration example helped me understand why a correction must be checked at an independent point. I also learned that the reference instrument must be suitable for the accuracy being evaluated.
+Perform a two-point calibration and validate it at an independent third point.
 
-The filtering records showed me that smoother data comes with a delay. I now distinguish filtering the measured signal from applying hysteresis to a decision: these methods solve different problems.
+Evidence:
+- [Task 3a – ADC-chain calibration](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/adc-calibration/README.md)
+- [Task 3b – LDR calibration](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ldr-calibration/README.md)
 
-I also explored whether the PCW03A multimeter and its temperature probe could serve as a reference. This helped me understand why a temperature reading can be useful for rough comparison without being suitable for precise DS18B20 calibration.
+Independent third-point validation is documented for the ADC chain. The LDR model was checked against an existing point excluded from the fit.
 
-## Study Log and Verification
+### LG4 — Filtering
 
-The shared study log records references, questions, calculation checks, unsuccessful attempts, and limitations:
+Quantify noise, compare filters, and explain the trade-off between smoothing and latency.
 
-[Shared Study Log](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/README.md#study-log)
+Evidence:
+- [Task 5 – Noise and filtering](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/noise-and-filtering/README.md)
 
-AI-assisted explanations and calculations should be checked against instrument specifications and saved measurements. In particular, a fitted curve, a smooth trace, or agreement between two instruments does not by itself establish measurement accuracy.
+### LG5 — Uncertainty
 
-## Limitations and Remaining Work
+Identify uncertainty contributions and explain their influence on a measured value.
 
-The shared documentation identifies the following open points:
+Evidence:
+- [ADC-chain measurement limitations and uncertainty discussion](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/adc-calibration/README.md)
 
-- Fresh independent validation of the LDR calibration.
-- Reference-based DS18B20 temperature correction.
-- Controlled comparisons of LDR sweep speed and settling time.
-- A complete hysteresis return/reset recording.
-- A combined numerical uncertainty budget.
-- Documented peer validation and agreed-learning notes.
+Individual contributions are discussed; a combined numerical uncertainty budget remains pending.
 
-These limitations are retained so that the portfolio distinguishes recorded evidence from work still to be completed.
+## Experiment Records
 
-[Shared Completion Checklist](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/completion-checklist.md)
+### Task 1 – LDR Characterization
+
+We investigated how the LDR resistance changes with illumination. The shared documentation includes measurements at six distances, power-law and linear fits, residual plots, and a separate repeatability dataset.
+
+[View Task 1 documentation](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ldr-characterization/README.md)
+
+### Task 2 – DS18B20 Characterization
+
+We explored resolution, repeatability, and thermal response. The recorded setup supported an approximate time constant of **10 s in water** and a conditional model-based estimate of **140–160 s in air**.
+
+These estimates describe the recorded setup rather than universal sensor specifications.
+
+[View Task 2 documentation](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ds18b20/README.md)
+
+### Task 3 – Calibration and Validation
+
+We examined calibration of the ADC chain and the LDR model.
+
+For the ADC chain, correction reduced the residual at a fresh **1.207 V** reference point from **+21.72 mV** to **+3.05 mV**. For the LDR, power-law and linear models were compared using an existing point excluded from the fit.
+
+- [Task 3a – ADC-chain calibration](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/adc-calibration/README.md)
+- [Task 3b – LDR calibration](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ldr-calibration/README.md)
+
+### Task 4 – Hysteresis and Repeatability
+
+We recorded paired LDR card sweeps and considered whether differences could result from hysteresis, light history, or response lag. Controlled comparisons of sweep speed and settling time remain incomplete.
+
+[View Task 4 documentation](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/ldr-hysteresis/README.md)
+
+### Task 5 – Noise and Filtering
+
+We compared a five-sample moving average, a five-sample median filter, and an exponential moving average.
+
+On potentiometer Run 4, the relative 50%-crossing delays were **20 ms**, **20 ms**, and **40 ms**, respectively. On the same recorded LDR trace, a single-threshold decision switched **five times**, while a hysteresis decision switched **once**. The full return/reset cycle was not captured.
+
+[View Task 5 documentation](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/noise-and-filtering/README.md)
+
+## Study Log
+
+Our shared study log contains references, questions, verification notes, unsuccessful attempts, and limitations.
+
+[Open the shared study log](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/README.md#study-log)
+
+My main takeaway is that resolution, accuracy, and repeatability describe different aspects of a measurement. Calibration needs independent validation, and filtering must be evaluated together with the delay it introduces.
+
+## Scope and Limitations
+
+The shared records retain the outstanding work, including fresh LDR validation, reference-based DS18B20 correction, controlled repeatability checks, a complete hysteresis return/reset cycle, and a combined uncertainty budget. Peer validation and agreed-learning notes remain unrecorded.
+
+[View the shared completion checklist](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module03/completion-checklist.md)
 
 ## Personal Reflection
 
-My individual reflection discusses what I learned, the difficulties I encountered, and how I evaluated AI assistance:
+My personal reflection discusses my learning, difficulties, and evaluation of AI assistance.
 
-[Reflection 03](../Reflections/ref03.md)
+[Read Reflection 03](../Reflections/ref03.md)
 
-## Collaboration and Attribution
+## Collaboration
 
-**Joint module work:** Zhenning Yu and Haocheng Feng.  
-**Shared experiment documentation:** Hosted in Haocheng Feng's repository.  
-**Personal learning summary and reflection:** Maintained in my own portfolio.
+This module was completed collaboratively by **Zhenning Yu** and **Haocheng Feng**, within the scope documented above.
 
-The linked records document the shared work; this page does not assign individual ownership of experimental steps where that division was not recorded.
+The detailed experimental evidence is hosted in [Haocheng Feng's Module03 folder](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module03). My personal overview and reflection are maintained in my own portfolio.
