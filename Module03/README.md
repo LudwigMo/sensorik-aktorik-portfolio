@@ -1,7 +1,5 @@
 # Module 3 – Sensor Characterization and Calibration
 
-## Overview
-
 We worked on this module together with **Haocheng Feng**. We explored sensor characterization, calibration, repeatability, noise, and filtering using an LDR, a DS18B20 temperature sensor, and an ESP32 ADC chain.
 
 Our shared experiment records, programs, measurements, and plots are maintained in Haocheng Feng's repository. This README provides an overview and links the shared evidence to my personal portfolio.
