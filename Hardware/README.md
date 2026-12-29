@@ -1,6 +1,6 @@
 # Hardware
 
-This page records the hardware checked out for Sensorik & Aktorik and the equipment my partner and I used in the documented experiments.
+This page records the hardware checked out for Sensorik & Aktorik and the equipment my partners and I used in the documented experiments and final project.
 
 ## Checkout Record
 
@@ -26,6 +26,8 @@ The checkout date is unrecorded.
 | [Module 7, Task 2 – Distance-Controlled Servo](../Module7_Task234/Task2/README.md) | ESP32 DevKit-compatible board, VL53L0X time-of-flight sensor module, SG90 servo, and interlock push button |
 | [Module 7, Task 3 – Solenoid Lock and Temperature Measurement](../Module7_Task234/Task3/README.md) | ESP32, relay module, 12 V DC solenoid lock, separate 12 V DC supply, push button, DS18B20 temperature probe, and a pull-up resistor measured at 5.03 kΩ |
 | [Module 7, Task 4 – Temperature Monitoring over Wi-Fi](../Module7_Task234/Task4/README.md) | MH-ET LIVE ESP32 MiniKIT, DS18B20 probe, 5.03 kΩ measured pull-up resistor, and a phone used to test the monitoring page |
+| [Module 8 – Motion Pool (Second Game Prototype)](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module08) | M5Stick-S3 with integrated BMI270 three-axis accelerometer and three-axis gyroscope, USB data cable, and a computer for sensor processing and 3D game visualization |
+| [Module 8 – Motion Pool (Final Team Project)](https://github.com/SuYLanM/-iot-portfolio-mei-zhengyong/blob/main/Module08/README.md) | M5Stick-S3 with BMI270 IMU, ESP32 MiniKit, 32 × 32 HUB75 RGB LED panel, HUB75 connection cable, MEAN WELL GST25B05-P1J 5 V / 4 A external power supply, and a computer-based gaming platform |
 
 The multimeter was used in later actuator experiments to check resistance and measure current. Module 1 voltage estimates were calculated from ADC readings.
 
@@ -52,9 +54,40 @@ GPIO numbers refer to the board in the linked experiment. Consult the correspond
 | Digital GPIO output and relay contacts | ESP32 → relay → solenoid lock | Relay input → GPIO23, module supply → 5 V and GND. On the load side, 12 V supply positive → COM, NO → lock positive, and lock negative → supply negative. | [Module 7, Task 3](../Module7_Task234/Task3/README.md) |
 | 1-Wire | DS18B20 probe → ESP32 | Data → GPIO4, power → 3.3 V, GND → GND. The pull-up resistor between data and 3.3 V measured 5.03 kΩ. | [Module 7, Task 3](../Module7_Task234/Task3/README.md) and [Task 4](../Module7_Task234/Task4/README.md) |
 | Wi-Fi and HTTP | Phone ↔ ESP32 MiniKIT | The phone joined the ESP32 access point. The browser opened the local monitoring page at `http://192.168.4.1`, which retrieved readings from `/data`. | [Module 7, Task 4](../Module7_Task234/Task4/README.md) |
+| Internal I²C | BMI270 → M5Stick-S3 | The integrated IMU provides three-axis acceleration and three-axis angular velocity measurements for motion-based aiming and strike detection. | [Module 8 – Second Game Prototype](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module08) |
+| USB Serial | M5Stick-S3 → Computer | Wired transmission of motion data through a USB data cable to the local software bridge. | [Module 8 – Firmware](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module08/firmware) |
+| Direct Wi-Fi / TCP | M5Stick-S3 ↔ Computer | The computer connects to the controller's MotionPool-S3 access point and receives motion data through TCP. | [Module 8 – Second Game Prototype](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module08) |
+| WebSocket | Local communication bridge ↔ Browser | Transfers controller data and control information to the interactive 3D game. | [Module 8 – Second Game Prototype](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module08) |
+| ESP-NOW | M5Stick-S3 → ESP32 MiniKit | Wireless sensor data transmission used in the wider team hardware architecture. | [Module 8 – Final Team Project](https://github.com/SuYLanM/-iot-portfolio-mei-zhengyong/blob/main/Module08/README.md) |
+| HUB75 parallel RGB | ESP32 MiniKit → LED matrix | Physical visual feedback for striking status and score. The panel uses an external 5 V / 4 A rated power supply. Consult the final project for the actual wiring and driver configuration. | [Module 8 – Final Team Project](https://github.com/SuYLanM/-iot-portfolio-mei-zhengyong/blob/main/Module08/README.md) |
 
 Module 2 also included a [survey of SPI and other buses](https://github.com/LudwigMo/sensorik-aktorik-portfolio/blob/main/Module02/bus-comparison.md). The bench tests documented here used I²C and an ESP32 logic capture setup.
 
+## Related Project – Motion Pool
+
+Motion Pool is our final project for Sensorik & Aktorik. We developed a motion-controlled 3D Chinese Eight-Ball game that combines physical motion sensing, interactive software, wireless communication, and LED feedback.
+
+### Sensors and Actuators
+
+| Component | Function |
+| --- | --- |
+| BMI270 Accelerometer | Strike detection and shot intensity estimation |
+| BMI270 Gyroscope | Aiming direction control |
+| HUB75 RGB LED Matrix | Physical strike status and score display |
+
+### Project Documentation
+
+- [Personal Module 08 Portfolio](../Module08/README.md)
+- [Final Team Project – Four Members](https://github.com/SuYLanM/-iot-portfolio-mei-zhengyong/blob/main/Module08/README.md)
+- [Second Game Prototype – Haocheng Feng and me](https://github.com/HaochengFeng1217/sensors-portfolio/tree/main/Module08)
+- [Game Demonstration](https://github.com/HaochengFeng1217/sensors-portfolio/blob/main/Module08/docs/evidence/motion-pool-walkthrough.mp4)
+
+The direct USB and Wi-Fi game prototype and the wider team hardware architecture are documented separately. The power supply rating of 5 V / 4 A represents its rated output capacity, not the measured operating current of the LED panel.
+
 ## Related Project – XJTU-SY Bearing Monitoring
+
+For Diagnostics and Predictive Maintenance, our team analyzed existing run-to-failure bearing vibration recordings from the XJTU-SY dataset. The selected runs provide horizontal and vertical vibration sampled at 25.6 kHz in 1.28 s recordings. The test rig and its acquisition equipment belong to the source dataset.
+
+[Bearing monitoring repository](https://github.com/HaochengFeng1217/DPM_xjtu_sy_bearing_monitoring) · [Data and features](https://github.com/HaochengFeng1217/DPM_xjtu_sy_bearing_monitoring/blob/main/docs/01_data_and_features.md)
 
 For Diagnostics and Predictive Maintenance, our team analyzed existing run-to-failure bearing vibration recordings from the XJTU-SY dataset. The selected runs provide horizontal and vertical vibration sampled at 25.6 kHz in 1.28 s recordings. The test rig and its acquisition equipment belong to the source dataset. [Bearing monitoring repository](https://github.com/HaochengFeng1217/DPM_xjtu_sy_bearing_monitoring) · [Data and features](https://github.com/HaochengFeng1217/DPM_xjtu_sy_bearing_monitoring/blob/main/docs/01_data_and_features.md)
