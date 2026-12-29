@@ -1,1 +1,1 @@
-# Pictures for the pre-study (optional)
+# Pictures for the pre-study
